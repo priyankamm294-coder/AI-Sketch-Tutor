@@ -69,3 +69,47 @@ if uploaded_file is not None:
         caption="Outline Sketch",
         use_container_width=True
     )
+
+    # Invert Grayscale Image
+    inverted = 255 - gray
+
+    st.image(
+        inverted,
+        caption="Inverted Image",
+        use_container_width=True
+    )
+
+    # Blur the Inverted Image
+    blurred_inverted = cv2.GaussianBlur(
+        inverted,
+        (21,21),
+        0
+    )
+
+    st.image(
+        blurred_inverted,
+        caption="Blurred Inverted Image",
+        use_container_width=True
+    )
+
+    # Invert Blurred Image
+    inverted_blur = 255 - blurred_inverted
+
+    st.image(
+        inverted_blur,
+        caption="Inverted Blurred Image",
+        use_container_width=True
+    )
+
+    # Pencil Sketch
+    sketch = cv2.divide(
+        gray,
+        inverted_blur,
+        scale=256
+    )
+
+    st.image(
+        sketch,
+        caption="Pencil Sketch",
+        use_container_width=True
+    )
